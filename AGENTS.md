@@ -26,6 +26,7 @@ La repository è essa stessa un repository di add-on Home Assistant (`repository
 | `carellas_media_ads_beta/` | Add-on **beta** (`stage: experimental`), separato, porte 8100/8102/8104. Le novità nascono qui. |
 | `tests/test_beta_server.py` | Test `unittest` della beta. |
 | `tests/test_server.py` | Gli stessi test eseguiti sulla stabile (cartella e porte della stabile), più i controlli del pacchetto stabile. |
+| `dev/run_local.py`, `dev/simulator.html` | Avvio in locale con Home Assistant, Sonos e TV **virtuali** (solo sviluppo, non va negli add-on). Test in `tests/test_simulator.py`. |
 | `docs/` | Note di collaudo sull'impianto reale. |
 | `.github/workflows/` | CI (`test.yml`) e workflow di generazione demo e pubblicazione beta. |
 
@@ -52,7 +53,14 @@ python -m unittest tests.test_server.CarellasServerTest.test_state_and_ingress_p
 
 # Compilazione del backend
 python -m py_compile carellas_media_ads/app/server.py
+
+# Add-on in locale con Sonos e TV virtuali (dati di esempio al primo avvio)
+python dev/run_local.py                 # stabile: pannello :8099, simulatore :8098
+python dev/run_local.py --addon beta    # beta: pannello :8100, simulatore :8097
+python dev/run_local.py --reset         # riparte da zero con i dati di esempio
 ```
+
+Usa il simulatore per provare ogni modifica all'interfaccia, agli spot o alle TV: la sua pagina mostra ogni comando che l'add-on manda a Home Assistant e permette di simulare musica avviata dall'app Sonos, casse scollegate e gruppi. Stabile e beta possono girare insieme (porte diverse), utile per provare **Esporta/Importa impostazioni**. Su Windows usa `py` al posto di `python`.
 
 La CI controlla anche la sintassi del JavaScript inline di `index.html`: estrae i blocchi `<script>` ed esegue `node --check`. Dopo aver modificato `index.html`, verifica che lo script resti valido.
 
